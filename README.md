@@ -6,7 +6,7 @@ Homebrew tap for [openx](https://github.com/whinc/openx):
 brew install whinc/tap/openx
 ```
 
-`Formula/openx.rb` is regenerated from the latest openx release by
-`.github/workflows/update.yml`, dispatched by the openx release workflow after it
-attaches the assets (or by hand via `workflow_dispatch`); `scripts/update.sh` rewrites
-it from the release's `SHA256SUMS`.
+`scripts/update.sh` regenerates `Formula/openx.rb` from the latest openx release's
+`SHA256SUMS`. The openx release workflow runs it and pushes the result with a deploy key
+after attaching the assets; `.github/workflows/update.yml` does the same on manual
+`workflow_dispatch`.

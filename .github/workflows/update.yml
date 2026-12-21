@@ -1,8 +1,6 @@
 name: update
 
 on:
-  repository_dispatch:
-    types: [openx-release]
   workflow_dispatch:
 
 permissions:
