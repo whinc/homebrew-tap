@@ -28,9 +28,8 @@ class Openx < Formula
   end
 
   def install
-    gz = Dir["openx-*.gz"].first
-    system "gzip", "-d", gz
-    bin.install gz.delete_suffix(".gz") => "openx"
+    # Homebrew unpacks the single gzip download into the bare asset first.
+    bin.install Dir["openx-*"].first => "openx"
   end
 
   test do
