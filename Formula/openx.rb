@@ -5,25 +5,25 @@ class Openx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/whinc/openx/releases/download/v0.12.1/openx-darwin-arm64.gz"
-      sha256 "7a915719170ab0b081d227580c59ef8399c3def43a63acdffd9dd72f2ba71769"
+      url "https://github.com/whinc/openx/releases/download/v0.13.0/openx-darwin-arm64.gz"
+      sha256 "1638573a5f1b5c322dfae63a544ab75da9828d6c94f6795610ab8436a568994b"
     end
 
     on_intel do
-      url "https://github.com/whinc/openx/releases/download/v0.12.1/openx-darwin-x64.gz"
-      sha256 "ea0d30685b96444711bb537d2776a053cb13ff3223bde7918fb6adc1e8129eb3"
+      url "https://github.com/whinc/openx/releases/download/v0.13.0/openx-darwin-x64.gz"
+      sha256 "d6624adae9586321a535f76dac8bc1f7909ff75b995aa39fa4e60405e88aee83"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/whinc/openx/releases/download/v0.12.1/openx-linux-arm64.gz"
-      sha256 "b014035caa43515a75f4acdccac535842a450cf689e7e407914416296f4fce87"
+      url "https://github.com/whinc/openx/releases/download/v0.13.0/openx-linux-arm64.gz"
+      sha256 "05b9387ba5607256c50d5dab494cac7544f6bb323ee45e854f402d682c969c05"
     end
 
     on_intel do
-      url "https://github.com/whinc/openx/releases/download/v0.12.1/openx-linux-x64.gz"
-      sha256 "5aa91593185fcd6b30938f717ac7fbd657f014a7e0b69821a846490d55d7accf"
+      url "https://github.com/whinc/openx/releases/download/v0.13.0/openx-linux-x64.gz"
+      sha256 "1e9d1257a6f6233e55f714ec88a178678369bec5f79021aa9e81d43ebe7ddfc5"
     end
   end
 
