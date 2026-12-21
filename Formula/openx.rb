@@ -29,7 +29,10 @@ class Openx < Formula
 
   def install
     # Homebrew unpacks the single gzip download into the bare asset first.
-    bin.install Dir["openx-*"].first => "openx"
+    asset = Dir["openx-*"].first
+    raise "openx: no binary in the download" if asset.nil?
+
+    bin.install asset => "openx"
   end
 
   test do

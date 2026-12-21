@@ -18,8 +18,8 @@ sums=$(curl -fsSL "https://github.com/$repo/releases/download/$tag/SHA256SUMS")
 checksum() {
   local value
   value=$(printf '%s\n' "$sums" | awk -v asset="openx-$1.gz" '$2 == asset { print $1 }')
-  if [ "${#value}" -ne 64 ]; then
-    echo "error: SHA256SUMS for $tag has no entry for openx-$1.gz" >&2
+  if [ "${#value}" -ne 64 ] || [ -n "${value//[0-9a-f]/}" ]; then
+    echo "error: SHA256SUMS for $tag has no valid hex checksum for openx-$1.gz" >&2
     exit 1
   fi
   printf '%s' "$value"
@@ -63,7 +63,10 @@ class Openx < Formula
 
   def install
     # Homebrew unpacks the single gzip download into the bare asset first.
-    bin.install Dir["openx-*"].first => "openx"
+    asset = Dir["openx-*"].first
+    raise "openx: no binary in the download" if asset.nil?
+
+    bin.install asset => "openx"
   end
 
   test do
